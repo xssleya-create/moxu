@@ -255,6 +255,7 @@ export function CharacterProfiles({ x, reload }) {
     address_term: "",
   });
   const detailRequest = useRef(0);
+  const skipDetailSync = useRef("");
 
   useEffect(() => {
     if (!selectedId && !creating && profiles.length) {
@@ -264,6 +265,11 @@ export function CharacterProfiles({ x, reload }) {
 
   useEffect(() => {
     if (!selectedId || creating) return;
+    if (skipDetailSync.current) {
+      const skip = skipDetailSync.current === selectedId;
+      skipDetailSync.current = "";
+      if (skip) return;
+    }
     let live = true;
     const request = ++detailRequest.current;
     setLoading(true);
@@ -375,6 +381,7 @@ export function CharacterProfiles({ x, reload }) {
         base_version: form.id ? Number(form.version || 0) : undefined,
         queue_next: queueNext,
       });
+      skipDetailSync.current = result.profile.id;
       setCreating(false);
       setSelectedId(result.profile.id);
       setDetail(result.profile);
