@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHON: python3
+      PLAYWRIGHT_CHANNEL: chrome
+      MOXU_TEST_OUTPUT: test-results
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: app/pnpm-lock.yaml
+
+      - name: Install frontend dependencies
+        working-directory: app
+        run: pnpm install --frozen-lockfile
+
+      - name: Python test suite
+        working-directory: app
+        run: python3 check.py all
+
+      - name: Build frontend
+        working-directory: app
+        run: pnpm build
+
+      - name: Browser end-to-end tests
+        working-directory: app
+        run: node tests/ui.mjs
+
+      - name: Upload test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: moxu-test-results
+          path: |
+            app/test-results/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7

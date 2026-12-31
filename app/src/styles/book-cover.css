@@ -1,0 +1,213 @@
+.book-cover {
+  --cover-ink: #fffaf0;
+  --cover-line: rgba(255, 246, 222, 0.62);
+  position: relative;
+  aspect-ratio: 240 / 340;
+  overflow: hidden;
+  flex: none;
+  color: var(--cover-ink);
+  background:
+    radial-gradient(
+      circle at calc(72% + var(--cover-shift)) 21%,
+      rgba(255, 225, 176, 0.3),
+      transparent 37%
+    ),
+    linear-gradient(var(--cover-angle), #16263c 0%, #422c38 56%, #a14b28 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  box-shadow:
+    0 18px 38px rgba(30, 27, 48, 0.2),
+    0 3px 8px rgba(24, 24, 34, 0.14);
+  isolation: isolate;
+}
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 4;
+  width: 7%;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.34),
+    rgba(255, 255, 255, 0.14) 45%,
+    rgba(0, 0, 0, 0.12) 68%,
+    transparent
+  );
+  pointer-events: none;
+}
+.book-cover.cover-motif-field {
+  --cover-ink: #fff8e8;
+  --cover-line: rgba(255, 241, 201, 0.56);
+  background:
+    radial-gradient(circle at calc(72% + var(--cover-shift)) 20%, #f2cb78, transparent 28%),
+    linear-gradient(var(--cover-angle), #143f39 0%, #366453 52%, #b17b3e 100%);
+}
+.book-cover.cover-motif-gate {
+  --cover-ink: #fff1ed;
+  --cover-line: rgba(255, 191, 181, 0.58);
+  background:
+    radial-gradient(circle at calc(56% + var(--cover-shift)) 44%, #a94057 0%, transparent 34%),
+    linear-gradient(var(--cover-angle), #101320 0%, #242036 54%, #5a2039 100%);
+}
+.book-cover.cover-motif-orbit {
+  --cover-ink: #f0f8ff;
+  --cover-line: rgba(150, 218, 255, 0.67);
+  background:
+    radial-gradient(circle at calc(64% + var(--cover-shift)) 29%, #5e6de2, transparent 36%),
+    linear-gradient(var(--cover-angle), #0e1636 0%, #1e2c6c 52%, #56328d 100%);
+}
+.book-cover.cover-motif-city {
+  --cover-ink: #fff5e9;
+  --cover-line: rgba(255, 218, 184, 0.55);
+  background:
+    radial-gradient(circle at calc(76% + var(--cover-shift)) 20%, #e7ae72, transparent 28%),
+    linear-gradient(var(--cover-angle), #23233d 0%, #473957 53%, #8a5362 100%);
+}
+.book-cover.cover-motif-ink {
+  --cover-ink: #2b2722;
+  --cover-line: rgba(48, 42, 35, 0.55);
+  background:
+    radial-gradient(circle at calc(80% + var(--cover-shift)) 18%, #fff7de, transparent 27%),
+    linear-gradient(var(--cover-angle), #e9e1cf 0%, #c8b38f 54%, #957358 100%);
+}
+.cover-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  color: #ffbd78;
+}
+.cover-motif-field .cover-art {
+  color: #f8d67e;
+}
+.cover-motif-gate .cover-art {
+  color: #e98697;
+}
+.cover-motif-orbit .cover-art {
+  color: #84d8ff;
+}
+.cover-motif-city .cover-art {
+  color: #f3bd82;
+}
+.cover-motif-ink .cover-art {
+  color: #4d4034;
+}
+.cover-lines {
+  fill: none;
+  stroke: var(--cover-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cover-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.2;
+  background-image:
+    repeating-linear-gradient(
+      117deg,
+      transparent 0 3px,
+      rgba(255, 255, 255, 0.16) 3px 4px
+    ),
+    repeating-linear-gradient(
+      27deg,
+      transparent 0 5px,
+      rgba(0, 0, 0, 0.12) 5px 6px
+    );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+.cover-frame {
+  position: absolute;
+  inset: 5.2%;
+  z-index: 3;
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.cover-copy {
+  position: absolute;
+  inset: auto 11% 9% 14%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.cover-copy small {
+  max-width: 100%;
+  margin-bottom: 8%;
+  overflow: hidden;
+  color: inherit;
+  font: 650 7px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  opacity: 0.76;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cover-copy strong {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06em;
+  font: 700 25px/1.16 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
+}
+.cover-copy strong span {
+  display: block;
+  white-space: nowrap;
+}
+.cover-copy em {
+  margin-top: 9%;
+  font: 600 6px/1 system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  opacity: 0.62;
+}
+.book-cover.cover-thumb {
+  width: 52px;
+  border-radius: 6px;
+  box-shadow:
+    0 7px 16px rgba(29, 26, 47, 0.17),
+    0 1px 3px rgba(24, 24, 34, 0.13);
+}
+.cover-thumb .cover-frame {
+  inset: 6%;
+}
+.cover-thumb .cover-copy {
+  inset: auto 8% 8% 16%;
+}
+.cover-thumb .cover-copy small,
+.cover-thumb .cover-copy em {
+  display: none;
+}
+.cover-thumb .cover-copy strong {
+  gap: 1px;
+  font-size: 7px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+.cover-thumb .cover-lines {
+  stroke-width: 4;
+}
+.book-cover.cover-hero {
+  width: clamp(178px, 19vw, 226px);
+  border-radius: 13px;
+  box-shadow:
+    0 30px 60px rgba(29, 26, 52, 0.23),
+    0 5px 14px rgba(24, 24, 34, 0.15);
+}
+.cover-hero .cover-copy strong {
+  font-size: clamp(20px, 2vw, 25px);
+}
+.book-cover.cover-compact {
+  width: 34px;
+  border-radius: 4px;
+  box-shadow: 0 2px 7px rgba(29, 26, 47, 0.16);
+}
+.cover-compact .cover-frame,
+.cover-compact .cover-copy {
+  display: none;
+}

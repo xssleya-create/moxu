@@ -1,0 +1,47 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+
+# Frontend and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Runtime data and local archives
+data/
+**/data/
+evidence/
+reports/
+test-results/
+playwright-report/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+*.bak
+*.backup
+
+# Local reference corpora and private working material
+小说合集/
+_local_archive/
+
+# Local launcher and machine-specific files
+*.command

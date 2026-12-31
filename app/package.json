@@ -1,0 +1,30 @@
+{
+  "name": "moxu",
+  "version": "0.1.0",
+  "description": "Local-first multi-agent Chinese novel orchestration studio",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "sh build.sh",
+    "test:python": "python3.13 check.py all",
+    "test:ui": "pnpm build && node tests/ui.mjs",
+    "test": "pnpm test:python && pnpm test:ui"
+  },
+  "dependencies": {
+    "@xyflow/react": "13.1.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "^1.56.0",
+    "prettier": "^3.6.2"
+  }
+}

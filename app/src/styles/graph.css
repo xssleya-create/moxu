@@ -1,0 +1,97 @@
+.relations {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px 12px;
+  justify-content: safe center;
+}
+.cluster {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30% 70%;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  align-items: center;
+}
+.cluster svg {
+  position: absolute;
+  left: 30%;
+  top: 0;
+  height: 100%;
+  width: 40%;
+}
+.cluster button {
+  position: relative;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.cluster .subject {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30%;
+  border-radius: 24px;
+  background: #5b49d7;
+  color: white;
+  padding: 10px;
+}
+.cluster .edge {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 4fr 3fr;
+  height: 80px;
+  gap: 0;
+}
+.cluster b,
+.cluster span {
+  max-height: 76px;
+  overflow: auto;
+}
+.cluster b {
+  padding: 10px 6px;
+  border: 1px solid #cec6fa;
+  background: white;
+  border-radius: 16px;
+}
+.cluster span {
+  justify-self: center;
+  background: #fafafa;
+  color: #6550bc;
+  padding: 2px 4px;
+}
+
+.canvas{position:relative;flex:1;min-height:0;background:#f3f5f9;container-type:inline-size}
+.canvas .react-flow{color-scheme:light;--xy-background-color:#f3f5f9}
+.canvas .node{width:198px;height:116px;border:1px solid #dfe3ea;box-shadow:0 2px 5px #23385c0c;border-radius:9px;background:white;padding:10px;display:flex;flex-direction:column;cursor:pointer;gap:7px;color:#232733}
+.node:hover,.canvas .chosen,.react-flow__node.selected .node{border-color:var(--tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 16%,transparent)}
+.node .react-flow__handle{background:var(--tone);border:1px solid white;width:7px;height:7px}
+.node-head,.node-meta,.legend div,.legend span{display:flex;align-items:center;gap:6px}
+.node-head strong{font-size:13px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.node-head i,.legend i{background:var(--tone);width:19px;height:19px;border-radius:5px;display:grid;place-items:center;color:white;flex:none}
+.canvas i svg.lucide{width:13px;height:13px}
+.node-head small{font-weight:550;font-size:11px;color:var(--tone);margin-left:auto}
+.excerpt{font-size:12px;line-height:19px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#585f71;overflow-wrap:anywhere}
+.node-meta{margin-top:auto;font-size:10px;color:#757c8b}
+.node-meta small{font-size:10px;margin-left:auto}
+.node-meta span{background:#e7f9f2;color:#128566;padding:2px 5px;border-radius:5px}
+.node-meta span[data-state="运行中"]{background:#fff1da;color:#c16b10}
+.node-meta span:not([data-state="完成"],[data-state="运行中"]){color:#c63855;background:#feecf0}
+.legend,.canvas .zoom,.canvas .react-flow__minimap{background:white;border:1px solid #e3e6ed;box-shadow:0 2px 6px #16203c10;border-radius:8px}
+.legend{padding:10px 13px;max-width:calc(100% - 30px);font-size:11px}
+.legend div{flex-wrap:wrap;gap:7px 11px;padding-right:15px}
+.legend div+div{margin-top:8px;padding-top:8px;border-top:1px solid #eee;color:#727887}
+.legend span{gap:4px}.legend i{height:16px;width:16px}
+.legend span b{width:17px;height:2px}
+.legend .collapse{float:right;font-size:11px}.collapse svg.lucide{width:13px}
+.canvas .zoom{padding:3px;display:flex;flex-direction:column;gap:1px}
+.canvas .zoom button{font-size:10px;height:30px;width:36px;border-radius:4px}
+.zoom button:hover{background:#f2f3f7}
+.canvas .react-flow__minimap{overflow:hidden;bottom:10px}
+.canvas .react-flow__minimap svg{width:153px;height:94px}
+.canvas .react-flow__attribution{font-size:9px}
+.highlight{padding:12px 16px;background:#fff8e8;margin-bottom:15px;border-radius:8px}
+@container(max-width:580px){.legend div{gap:5px 8px}.canvas .react-flow__minimap svg{width:110px;height:64px}}
+@container(max-width:420px){.legend{display:none}.canvas .zoom{flex-direction:row}.canvas .react-flow__minimap{display:none}}
+.canvas .legend{display:block;height:auto;width:fit-content}.legend div+div{padding-top:7px}.canvas .legend .collapse{margin-left:6px}.highlight{max-height:175px;overflow:auto}.highlight pre{white-space:pre-wrap}.canvas .react-flow__minimap{background:white}.canvas .react-flow__minimap svg{display:block}@container(max-width:420px){.canvas .legend{display:none}}

@@ -1,0 +1,250 @@
+* {
+  box-sizing: border-box;
+}
+body,
+input,
+textarea,
+button,
+select {
+  font:
+    14px -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    sans-serif;
+  color: #19191d;
+}
+body {
+  --ink: #27272a;
+  --line: #e6e6e9;
+  --gray: #74747e;
+  background: #fff;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+button:hover,
+.link {
+  color: var(--ink);
+}
+button:disabled {
+  opacity: 0.5;
+}
+svg.lucide {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+input,
+textarea,
+select {
+  border: 1px solid #e1e1e6;
+  border-radius: 8px;
+  background: white;
+  padding: 8px 11px;
+  min-width: 0;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #aca2fa;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #9aa4a1;
+}
+small,
+.caption {
+  font-size: 12px;
+  color: var(--gray);
+  font-weight: 400;
+}
+hr {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 22px 0;
+}
+h2 {
+  font-size: 25px;
+}
+p {
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.shell {
+  height: 100dvh;
+  display: flex;
+}
+aside {
+  width: 216px;
+  flex: none;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  padding: 0 10px 12px;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+}
+.brand,
+.flex,
+.top,
+.person,
+.book,
+h3,
+.row,
+.tags,
+.top small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  height: 69px;
+  padding: 0 10px;
+  font: 700 18px sans-serif;
+  letter-spacing: 0;
+  gap: 10px;
+}
+.brand i {
+  display: grid;
+  place-items: center;
+  color: white;
+  background: transparent;
+  height: 33px;
+  width: 33px;
+  border-radius: 10px;
+}
+.brand i svg {
+  width: 22px;
+  height: 22px;
+}
+.right {
+  margin-left: auto;
+}
+.nav {
+  font-weight: 500;
+  justify-content: flex-start;
+  padding: 0 14px;
+  gap: 12px;
+  height: 36px;
+  border-radius: 6px;
+  margin-bottom: 2px;
+  width: 100%;
+  color: #34343b;
+}
+.nav:hover,
+.outline:hover,
+.tags button:hover {
+  background: #f4f4f6;
+}
+.nav.current {
+  background: #ebebef;
+  color: #18181b;
+  font-weight: 600;
+}
+aside hr {
+  margin: 17px 10px 23px;
+}
+.caption {
+  padding: 0 14px 10px;
+}
+.recent {
+  overflow: auto;
+  flex: 1;
+}
+.recent .nav {
+  font-size: 13px;
+}
+.recent span:last-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #bbc5c3;
+  border-radius: 50%;
+  flex: none;
+}
+.运行中,
+.已完结,
+.本次完成 {
+  background: #31a383;
+}
+.待处理,
+.待核对 {
+  background: #e6a03f;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+.top {
+  height: 49px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  padding: 0 22px;
+  gap: 10px;
+  font-size: 13px;
+}
+.top > span,
+.top > svg,
+.brand button {
+  color: #787882;
+}
+.top small {
+  gap: 7px;
+}
+.brand {
+  gap: 7px;
+}
+.brand strong {
+  font: 700 11px system-ui;
+  letter-spacing: 0.09em;
+  color: #9999a2;
+}
+.nav {
+  font-size: 13px;
+}
+.top small {
+  font-size: 12px;
+}
+.dot.运行中 {
+  background: #fa662d;
+}
+.empty {
+  font-size: 13px;
+  text-align: center;
+  color: var(--gray);
+  padding: 20px;
+}
+.primary,
+.outline,
+input,
+select,
+textarea,
+button {
+  transition:
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #7567ed;
+  outline-offset: -2px;
+}
