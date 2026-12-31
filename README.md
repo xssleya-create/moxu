@@ -24,6 +24,10 @@
 
 ![创作工作台](docs/assets/workbench.png)
 
+### 编排图谱
+
+![编排图谱](docs/assets/graph.png)
+
 ### 全部作品与书籍预览
 
 ![全部作品](docs/assets/shelf.png)
