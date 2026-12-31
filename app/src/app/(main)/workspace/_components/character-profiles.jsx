@@ -276,7 +276,6 @@ export function CharacterProfiles({ x, reload }) {
         setDetail(data);
         setForm(detailToForm(data));
         setDirty(false);
-        setNotice("");
         setLoading(false);
         setRelationForm({
           to_character: "",
@@ -356,6 +355,8 @@ export function CharacterProfiles({ x, reload }) {
     setSelectedId(id);
     setMobileEditor(true);
     setQueueNext(false);
+    setError("");
+    setNotice("");
   }
 
   async function saveProfile() {
